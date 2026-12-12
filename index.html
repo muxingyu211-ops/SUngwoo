@@ -7,7 +7,7 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: radial-gradient(circle at 50% 55%, #111622 0%, #05070b 75%, #020305 100%);
+      background: radial-gradient(circle at 52% 56%, #141b2b 0%, #060911 72%, #020306 100%);
       color: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       overflow: hidden;
@@ -17,81 +17,69 @@
     }
     canvas { display: block; width: 100%; height: 100%; }
 
-    /* 左上角高级节日排版与倒计时（还原截图左上角布局） */
     #top-left-ui {
       position: fixed;
-      top: 28px;
-      left: 34px;
+      top: 26px;
+      left: 32px;
       z-index: 20;
-      pointer-events: auto;
     }
     .sub-en {
       font-size: 11px;
       letter-spacing: 3px;
-      color: #d4af37;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: #facc15;
       margin-bottom: 4px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .main-title {
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-size: 42px;
+      font-size: 44px;
       font-weight: 500;
-      background: linear-gradient(180deg, #fffbeb 0%, #fde047 55%, #ca8a04 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #fde047 55%, #ca8a04 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 14px rgba(250, 204, 21, 0.35));
-      line-height: 1.1;
+      filter: drop-shadow(0 2px 16px rgba(250, 204, 21, 0.35));
+      line-height: 1.08;
     }
     .sub-cn {
       margin-top: 6px;
       font-size: 13px;
       letter-spacing: 3px;
-      color: rgba(226, 232, 240, 0.72);
+      color: rgba(226, 232, 240, 0.78);
     }
     .countdown-row {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
     .cd-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(250, 204, 21, 0.32);
       backdrop-filter: blur(8px);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 6px;
       font-size: 12px;
       color: #fef08a;
       font-variant-numeric: tabular-nums;
     }
     .album-btn {
-      margin-top: 14px;
+      margin-top: 12px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(250, 204, 21, 0.35);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.4);
       color: #fef9c3;
       padding: 7px 14px;
       border-radius: 8px;
       font-size: 12px;
       cursor: pointer;
-      transition: all 0.2s;
-    }
-    .album-btn:hover {
-      background: rgba(250, 204, 21, 0.2);
-      border-color: #fde047;
     }
 
-    /* 右上角模式指示与功能按钮 */
     #top-right-ui {
       position: fixed;
-      top: 28px;
-      right: 32px;
+      top: 26px;
+      right: 30px;
       z-index: 20;
       display: flex;
       flex-direction: column;
@@ -101,7 +89,7 @@
     .mode-pills {
       display: flex;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(10px);
       padding: 5px 12px;
@@ -115,7 +103,6 @@
       align-items: center;
       gap: 5px;
       padding: 2px 6px;
-      transition: color 0.2s;
     }
     .mode-item.active { color: #fde047; font-weight: 600; }
     .mode-item.active::before {
@@ -126,94 +113,84 @@
       background: #fde047;
       box-shadow: 0 0 8px #fde047;
     }
-    .icon-row {
-      display: flex;
-      gap: 8px;
-    }
+    .icon-row { display: flex; gap: 8px; }
     .circle-btn {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       font-size: 14px;
-      transition: all 0.2s;
     }
-    .circle-btn:hover, .circle-btn.active {
+    .circle-btn.active {
       background: rgba(250, 204, 21, 0.25);
       border-color: #fde047;
       color: #fef08a;
     }
 
-    /* 底部中央提示胶囊（还原截图底部提示栏） */
     #bottom-hint {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
-      background: rgba(20, 24, 34, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(18, 22, 32, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(10px);
       padding: 7px 20px;
       border-radius: 999px;
       font-size: 12px;
-      color: rgba(226, 232, 240, 0.85);
+      color: rgba(226, 232, 240, 0.88);
       letter-spacing: 1px;
       pointer-events: none;
       white-space: nowrap;
     }
 
-    /* 右下角手势状态按钮 */
     #bottom-right-btn {
       position: fixed;
-      bottom: 24px;
-      right: 32px;
+      bottom: 22px;
+      right: 30px;
       z-index: 20;
-      background: rgba(20, 24, 34, 0.78);
-      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: rgba(18, 22, 32, 0.82);
+      border: 1px solid rgba(250, 204, 21, 0.38);
       backdrop-filter: blur(10px);
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 12px;
       color: #fef08a;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
-    /* 相框点击放大预览遮罩 */
     #photo-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       backdrop-filter: blur(12px);
       z-index: 50;
       display: none;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
     #photo-modal img {
-      max-width: 72vw;
+      max-width: 74vw;
       max-height: 68vh;
       border: 3px solid #fde047;
       border-radius: 10px;
       box-shadow: 0 0 40px rgba(250, 204, 21, 0.45);
     }
-    #photo-modal p { color: #fef08a; font-size: 14px; letter-spacing: 1px; }
+    #photo-modal p { color: #fef08a; font-size: 14px; }
 
     #cam-preview {
       position: fixed;
-      bottom: 66px;
-      right: 32px;
+      bottom: 64px;
+      right: 30px;
       width: 140px;
       height: 105px;
       border-radius: 10px;
@@ -228,13 +205,12 @@
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
 </head>
 <body>
-  <!-- 左上角排版 -->
   <div id="top-left-ui">
     <div class="sub-en">✦ CHRISTMAS EVE IS COMING</div>
     <div class="main-title">Merry Christmas</div>
     <div class="sub-cn">璀璨圣诞树 · 点亮冬日心愿</div>
     <div class="countdown-row">
-      <div class="cd-box" id="cd-d">12 天</div>
+      <div class="cd-box" id="cd-d">00 天</div>
       <div class="cd-box" id="cd-h">00 时</div>
       <div class="cd-box" id="cd-m">00 分</div>
       <div class="cd-box" id="cd-s">00 秒</div>
@@ -245,7 +221,6 @@
     <input type="file" id="photo-upload" accept="image/*" multiple style="display:none" />
   </div>
 
-  <!-- 右上角状态与功能按钮 -->
   <div id="top-right-ui">
     <div class="mode-pills">
       <span class="mode-item active" id="mode-tree">圣诞树模式</span>
@@ -253,16 +228,14 @@
     </div>
     <div class="icon-row">
       <div class="circle-btn" id="btn-reset" title="重置视角">⌂</div>
-      <div class="circle-btn" id="btn-auto" title="自动旋转开关">↻</div>
+      <div class="circle-btn active" id="btn-auto" title="自动旋转开关">↻</div>
     </div>
   </div>
 
-  <!-- 底部交互提示与右下角手势按钮 -->
   <div id="bottom-hint">拖动旋转 · 点击相框查看回忆 · 按住屏幕让星光散开</div>
   <button id="bottom-right-btn">✋ 开启手势控制</button>
   <video id="cam-preview" playsinline></video>
 
-  <!-- 照片放大预览弹窗 -->
   <div id="photo-modal" onclick="this.style.display='none'">
     <img id="modal-img" src="" alt="回忆照片" />
     <p id="modal-caption">点击任意处关闭预览</p>
@@ -277,12 +250,15 @@
 
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
-    window.addEventListener('resize', () => {
+    let sceneScale = Math.min(1.38, Math.max(0.88, Math.min(width / 1100, height / 700)));
+
+    function updateLayout() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-    });
+      sceneScale = Math.min(1.42, Math.max(0.9, Math.min(width / 1080, height / 680)));
+    }
+    window.addEventListener('resize', updateLayout);
 
-    // 1. 圣诞夜实时倒计时
     function updateCountdown() {
       const now = new Date();
       let target = new Date(now.getFullYear(), 11, 24, 20, 0, 0);
@@ -300,32 +276,25 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // 2. 场景参数
-    let centerX = width * 0.52;
-    let centerY = height * 0.52;
     let rotationY = 0;
     let autoSpin = true;
-    let spinSpeed = 0.008;
-    let scatter = 0; // 0: 圣诞树形态, 1: 星尘散开形态
+    let spinSpeed = 0.0075;
+    let scatter = 0;
     let targetScatter = 0;
     let isScatterLocked = false;
 
-    const TREE_H = 420;
-    const MAX_R = 190;
-
-    // 3. 构建高密度暖金微光粒子 + 红绿金立体方块礼物盒（还原截图质感）
+    const TREE_H = 450;
+    const MAX_R = 210;
     const particles = [];
-    const goldPalette = ['#fffbeb', '#fef08a', '#fde047', '#facc15', '#f59e0b'];
-    const giftColors = ['#dc2626', '#991b1b', '#15803d', '#166534', '#eab308'];
+    const goldPalette = ['#ffffff', '#fef9c3', '#fef08a', '#fde047', '#facc15', '#f59e0b'];
+    const giftColors = ['#ef4444', '#b91c1c', '#16a34a', '#15803d', '#eab308', '#38bdf8'];
 
-    // 2200 个暖金微光粒子构成蓬松圣诞树体
-    for (let i = 0; i < 2200; i++) {
-      const hRatio = Math.pow(Math.random(), 0.88); // 0 树顶 -> 1 树底
-      // 模拟松枝层叠的丰满轮廓
-      const tierWave = 1 + 0.12 * Math.sin(hRatio * Math.PI * 14);
-      const maxRAtY = (4 + hRatio * MAX_R) * tierWave;
-      // 外密内疏，营造璀璨灯海层次
-      const r = maxRAtY * Math.pow(Math.random(), 0.35);
+    // 1. 3600 个高密度暖金微光粒子
+    for (let i = 0; i < 3600; i++) {
+      const hRatio = Math.pow(Math.random(), 0.9);
+      const tierWave = 1 + 0.14 * Math.sin(hRatio * Math.PI * 16);
+      const maxRAtY = (5 + hRatio * MAX_R) * tierWave;
+      const r = maxRAtY * Math.pow(Math.random(), 0.28);
       const angle = Math.random() * Math.PI * 2;
 
       particles.push({
@@ -333,51 +302,54 @@
         bx: r * Math.cos(angle),
         by: (hRatio - 0.52) * TREE_H,
         bz: r * Math.sin(angle),
-        sx: (Math.random() - 0.5) * 1400,
-        sy: (Math.random() - 0.5) * 950,
-        sz: (Math.random() - 0.5) * 1400,
-        size: 1.1 + Math.random() * 2.3,
+        sx: (Math.random() - 0.5) * 1500,
+        sy: (Math.random() - 0.5) * 1000,
+        sz: (Math.random() - 0.5) * 1500,
+        size: 1.2 + Math.random() * 2.5,
         color: goldPalette[Math.floor(Math.random() * goldPalette.length)],
         phase: Math.random() * Math.PI * 2
       });
     }
 
-    // 145 个红/绿/金立体礼物小方块点缀在树身与树底周围
-    for (let i = 0; i < 145; i++) {
-      const isBottomPile = i < 48; // 底部堆积一圈大一点的礼物盒
-      const hRatio = isBottomPile ? (0.86 + Math.random() * 0.16) : (0.12 + Math.random() * 0.78);
-      const maxRAtY = isBottomPile ? (MAX_R * (0.65 + Math.random() * 0.52)) : (hRatio * MAX_R * (0.78 + Math.random() * 0.28));
+    // 2. 220 个红/绿/金/蓝立体礼物盒与方块
+    for (let i = 0; i < 220; i++) {
+      const isBottomPile = i < 75;
+      const hRatio = isBottomPile ? (0.88 + Math.random() * 0.15) : (0.1 + Math.random() * 0.82);
+      const maxRAtY = isBottomPile
+        ? MAX_R * (0.55 + Math.random() * 0.65)
+        : hRatio * MAX_R * (0.75 + Math.random() * 0.3);
       const angle = Math.random() * Math.PI * 2;
-      const boxSize = isBottomPile ? (11 + Math.random() * 9) : (6 + Math.random() * 6);
+      const boxSize = isBottomPile ? (12 + Math.random() * 11) : (6.5 + Math.random() * 6.5);
 
       particles.push({
         kind: 'box',
         bx: maxRAtY * Math.cos(angle),
-        by: (hRatio - 0.52) * TREE_H + (isBottomPile ? 12 : 0),
+        by: (hRatio - 0.52) * TREE_H + (isBottomPile ? 14 : 0),
         bz: maxRAtY * Math.sin(angle),
-        sx: (Math.random() - 0.5) * 1300,
-        sy: (Math.random() - 0.5) * 900,
-        sz: (Math.random() - 0.5) * 1300,
+        sx: (Math.random() - 0.5) * 1400,
+        sy: (Math.random() - 0.5) * 950,
+        sz: (Math.random() - 0.5) * 1400,
         size: boxSize,
         color: giftColors[i % giftColors.length],
-        tilt: (Math.random() - 0.5) * 0.6
+        tilt: (Math.random() - 0.5) * 0.65
       });
     }
 
-    // 4. 悬浮发光相框（回忆相册，还原截图树旁金色方框）
+    // 3. 6 个悬浮发光相框（回忆相册）
     const frames = [
-      { angle: 0.35, hRatio: 0.25, radius: 135, title: '冬日旅途 · 2026', img: null, screenRect: null },
-      { angle: 2.1,  hRatio: 0.48, radius: 175, title: '平安夜星光', img: null, screenRect: null },
-      { angle: 3.8,  hRatio: 0.65, radius: 195, title: '温暖瞬间', img: null, screenRect: null },
-      { angle: 5.2,  hRatio: 0.38, radius: 155, title: '新年心愿', img: null, screenRect: null }
+      { angle: 0.4,  hRatio: 0.24, radius: 145, title: '冬日旅途 · 2026', img: null, screenRect: null },
+      { angle: 1.45, hRatio: 0.42, radius: 185, title: '平安夜星光', img: null, screenRect: null },
+      { angle: 2.5,  hRatio: 0.62, radius: 215, title: '暖冬记忆', img: null, screenRect: null },
+      { angle: 3.55, hRatio: 0.52, radius: 205, title: '车载时光', img: null, screenRect: null },
+      { angle: 4.6,  hRatio: 0.34, radius: 170, title: '圣诞心愿', img: null, screenRect: null },
+      { angle: 5.5,  hRatio: 0.70, radius: 220, title: '新年快乐', img: null, screenRect: null }
     ];
 
-    // 生成默认艺术卡片贴图，用户上传图片后自动替换
     function createDefaultCard(text, accent) {
       const c = document.createElement('canvas');
       c.width = 240; c.height = 180;
       const g = c.getContext('2d');
-      g.fillStyle = '#181c26';
+      g.fillStyle = '#171c28';
       g.fillRect(0, 0, 240, 180);
       g.strokeStyle = accent;
       g.lineWidth = 4;
@@ -397,7 +369,6 @@
       f.img = createDefaultCard(f.title, idx % 2 === 0 ? '#fde047' : '#38bdf8');
     });
 
-    // 监听本地照片上传填入悬浮相框
     document.getElementById('photo-upload').addEventListener('change', (e) => {
       const files = Array.from(e.target.files || []);
       files.slice(0, frames.length).forEach((file, idx) => {
@@ -412,16 +383,15 @@
       });
     });
 
-    // 5. 背景星尘雪花
-    const stars = Array.from({ length: 180 }, () => ({
+    // 4. 双层星尘与飘雪
+    const stars = Array.from({ length: 240 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 0.7 + Math.random() * 1.8,
-      vy: 0.25 + Math.random() * 0.75,
-      alpha: 0.3 + Math.random() * 0.7
+      r: 0.7 + Math.random() * 2.1,
+      vy: 0.25 + Math.random() * 0.8,
+      alpha: 0.25 + Math.random() * 0.75
     }));
 
-    // 交互控制：模式切换、拖拽旋转、长按散开、点击相框放大
     const modeTreeEl = document.getElementById('mode-tree');
     const modeScatterEl = document.getElementById('mode-scatter');
     function setScatterMode(val) {
@@ -460,7 +430,6 @@
     });
     window.addEventListener('pointerup', (e) => {
       if (isDragging && !dragMoved) {
-        // 检查是否点击了某个悬浮金色相框
         const hit = frames.find(f => f.screenRect &&
           e.clientX >= f.screenRect.x && e.clientX <= f.screenRect.x + f.screenRect.w &&
           e.clientY >= f.screenRect.y && e.clientY <= f.screenRect.y + f.screenRect.h
@@ -475,7 +444,6 @@
       if (!isScatterLocked) targetScatter = 0;
     });
 
-    // 摄像头手势控制（支持有权限的设备/手机测试）
     document.getElementById('bottom-right-btn').onclick = async (e) => {
       try {
         const hands = new Hands({ locateFile: (f) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}` });
@@ -499,14 +467,19 @@
         videoEl.style.display = 'block';
         e.target.textContent = '✋ 手势识别运行中';
       } catch (err) {
-        document.getElementById('bottom-hint').textContent = '当前车机屏蔽摄像头，已启用触屏拖拽与长按星光散开模式';
+        document.getElementById('bottom-hint').textContent = '当前设备未开放摄像头，已启用触屏拖拽与长按星光散开模式';
       }
     };
 
     function project(x, y, z) {
-      const fov = 560;
-      const scale = fov / (fov + z + 420);
-      return { x: centerX + x * scale, y: centerY + y * scale, scale, z };
+      const cx = width * 0.52;
+      const cy = height * 0.53;
+      const sx = x * sceneScale;
+      const sy = y * sceneScale;
+      const sz = z * sceneScale;
+      const fov = 540;
+      const scale = fov / (fov + sz + 360);
+      return { x: cx + sx * scale, y: cy + sy * scale, scale, z: sz };
     }
 
     let time = 0;
@@ -520,7 +493,6 @@
       const cosR = Math.cos(rotationY);
       const sinR = Math.sin(rotationY);
 
-      // 1. 绘制背景星空雪点
       stars.forEach(s => {
         s.y += s.vy;
         if (s.y > height) { s.y = -4; s.x = Math.random() * width; }
@@ -530,27 +502,30 @@
         ctx.fill();
       });
 
-      // 2. 绘制底部雪地白色聚光圆盘（还原截图树底白色舞台光圈）
       if (scatter < 0.85) {
-        const baseProj = project(0, TREE_H * 0.52, 0);
-        const diskAlpha = (1 - scatter) * 0.78;
+        const baseProj = project(0, TREE_H * 0.53, 0);
+        const diskAlpha = (1 - scatter) * 0.84;
         const grad = ctx.createRadialGradient(
-          baseProj.x, baseProj.y, 10,
-          baseProj.x, baseProj.y, 235 * baseProj.scale
+          baseProj.x, baseProj.y, 12,
+          baseProj.x, baseProj.y, 265 * baseProj.scale * sceneScale
         );
-        grad.addColorStop(0, `rgba(241, 245, 249, ${diskAlpha})`);
-        grad.addColorStop(0.72, `rgba(203, 213, 225, ${diskAlpha * 0.85})`);
+        grad.addColorStop(0, `rgba(248, 250, 252, ${diskAlpha})`);
+        grad.addColorStop(0.72, `rgba(203, 213, 225, ${diskAlpha * 0.88})`);
         grad.addColorStop(1, 'rgba(148, 163, 184, 0)');
 
         ctx.save();
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.ellipse(baseProj.x, baseProj.y, 235 * baseProj.scale, 64 * baseProj.scale, 0, 0, Math.PI * 2);
+        ctx.ellipse(
+          baseProj.x, baseProj.y,
+          265 * baseProj.scale * sceneScale,
+          72 * baseProj.scale * sceneScale,
+          0, 0, Math.PI * 2
+        );
         ctx.fill();
         ctx.restore();
       }
 
-      // 3. 渲染树身暖金粒子（使用 lighter 混合模式实现璀璨灯海辉光）
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       const boxes = [];
@@ -569,53 +544,48 @@
           return;
         }
 
-        const twinkle = 0.55 + 0.45 * Math.sin(time * 3 + p.phase);
+        const twinkle = 0.62 + 0.38 * Math.sin(time * 3.2 + p.phase);
         ctx.globalAlpha = twinkle;
         ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(proj.x, proj.y, Math.max(0.8, p.size * proj.scale), 0, Math.PI * 2);
+        ctx.arc(proj.x, proj.y, Math.max(1.0, p.size * proj.scale * sceneScale), 0, Math.PI * 2);
         ctx.fill();
       });
       ctx.restore();
 
-      // 4. 按深度渲染红/绿/金 3D 礼物小方块
       boxes.sort((a, b) => b.proj.z - a.proj.z);
       boxes.forEach(({ p, proj }) => {
-        const s = p.size * proj.scale;
+        const s = p.size * proj.scale * sceneScale;
         ctx.save();
         ctx.translate(proj.x, proj.y);
         ctx.rotate(p.tilt);
         ctx.fillStyle = p.color;
         ctx.fillRect(-s / 2, -s / 2, s, s);
-        // 顶部受光面提亮，增强立体方块质感
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
         ctx.fillRect(-s / 2, -s / 2, s, s * 0.28);
         ctx.restore();
       });
 
-      // 5. 渲染悬浮金色发光相框（回忆相册）
       frames.forEach(f => {
         const worldAngle = f.angle + rotationY;
-        const fx = Math.cos(worldAngle) * f.radius * (1 + scatter * 0.6);
-        const fz = Math.sin(worldAngle) * f.radius * (1 + scatter * 0.6);
+        const fx = Math.cos(worldAngle) * f.radius * (1 + scatter * 0.55);
+        const fz = Math.sin(worldAngle) * f.radius * (1 + scatter * 0.55);
         const fy = (f.hRatio - 0.52) * TREE_H;
         const proj = project(fx, fy, fz);
 
-        // 仅在相框转到圣诞树前半球时清晰展示，转到背面时虚化变暗
-        const isFront = fz < 40;
-        const fw = 54 * proj.scale;
-        const fh = 42 * proj.scale;
+        const isFront = fz < 50;
+        const fw = 62 * proj.scale * sceneScale;
+        const fh = 48 * proj.scale * sceneScale;
         f.screenRect = { x: proj.x - fw / 2, y: proj.y - fh / 2, w: fw, h: fh };
 
         ctx.save();
-        ctx.globalAlpha = isFront ? 0.95 : 0.25;
+        ctx.globalAlpha = isFront ? 0.96 : 0.28;
         ctx.translate(proj.x, proj.y);
 
-        // 金色外发光边框
-        ctx.shadowBlur = isFront ? 18 : 0;
+        ctx.shadowBlur = isFront ? 20 : 0;
         ctx.shadowColor = '#fde047';
         ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 2.5 * proj.scale;
+        ctx.lineWidth = 2.6 * proj.scale * sceneScale;
         ctx.strokeRect(-fw / 2, -fh / 2, fw, fh);
 
         if (f.img && f.img.complete) {
