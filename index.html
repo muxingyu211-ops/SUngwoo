@@ -7,7 +7,7 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: radial-gradient(circle at 52% 56%, #141b2b 0%, #060911 72%, #020306 100%);
+      background: radial-gradient(circle at 52% 55%, #172033 0%, #070b14 68%, #020408 100%);
       color: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       overflow: hidden;
@@ -26,26 +26,26 @@
     .sub-en {
       font-size: 11px;
       letter-spacing: 3px;
-      color: #facc15;
+      color: #fde047;
       margin-bottom: 4px;
-      opacity: 0.92;
+      opacity: 0.95;
     }
     .main-title {
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-size: 44px;
+      font-size: 46px;
       font-weight: 500;
-      background: linear-gradient(180deg, #ffffff 0%, #fde047 55%, #ca8a04 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 52%, #ca8a04 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 16px rgba(250, 204, 21, 0.35));
+      filter: drop-shadow(0 2px 18px rgba(250, 204, 21, 0.42));
       line-height: 1.08;
     }
     .sub-cn {
       margin-top: 6px;
       font-size: 13px;
       letter-spacing: 3px;
-      color: rgba(226, 232, 240, 0.78);
+      color: rgba(241, 245, 249, 0.82);
     }
     .countdown-row {
       margin-top: 12px;
@@ -53,8 +53,8 @@
       gap: 7px;
     }
     .cd-box {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(250, 204, 21, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.35);
       backdrop-filter: blur(8px);
       padding: 5px 9px;
       border-radius: 6px;
@@ -67,8 +67,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(250, 204, 21, 0.4);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(250, 204, 21, 0.42);
       color: #fef9c3;
       padding: 7px 14px;
       border-radius: 8px;
@@ -90,7 +90,7 @@
       display: flex;
       gap: 8px;
       background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(10px);
       padding: 5px 12px;
       border-radius: 999px;
@@ -139,13 +139,13 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
-      background: rgba(18, 22, 32, 0.76);
+      background: rgba(18, 22, 32, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(10px);
       padding: 7px 20px;
       border-radius: 999px;
       font-size: 12px;
-      color: rgba(226, 232, 240, 0.88);
+      color: rgba(226, 232, 240, 0.9);
       letter-spacing: 1px;
       pointer-events: none;
       white-space: nowrap;
@@ -157,7 +157,7 @@
       right: 30px;
       z-index: 20;
       background: rgba(18, 22, 32, 0.82);
-      border: 1px solid rgba(250, 204, 21, 0.38);
+      border: 1px solid rgba(250, 204, 21, 0.4);
       backdrop-filter: blur(10px);
       padding: 7px 14px;
       border-radius: 999px;
@@ -169,7 +169,7 @@
     #photo-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.85);
       backdrop-filter: blur(12px);
       z-index: 50;
       display: none;
@@ -183,7 +183,7 @@
       max-height: 68vh;
       border: 3px solid #fde047;
       border-radius: 10px;
-      box-shadow: 0 0 40px rgba(250, 204, 21, 0.45);
+      box-shadow: 0 0 45px rgba(250, 204, 21, 0.45);
     }
     #photo-modal p { color: #fef08a; font-size: 14px; }
 
@@ -248,16 +248,39 @@
     const ctx = canvas.getContext('2d');
     const videoEl = document.getElementById('cam-preview');
 
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-    let sceneScale = Math.min(1.38, Math.max(0.88, Math.min(width / 1100, height / 700)));
+    let cssW = window.innerWidth;
+    let cssH = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    let sceneScale = 1.25;
 
-    function updateLayout() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      sceneScale = Math.min(1.42, Math.max(0.9, Math.min(width / 1080, height / 680)));
+    function resizeCanvas() {
+      cssW = window.innerWidth;
+      cssH = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sceneScale = Math.min(1.65, Math.max(1.12, Math.min(cssW / 960, cssH / 640)));
     }
-    window.addEventListener('resize', updateLayout);
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // 预渲染高画质发光光晕贴图，避免每帧实时模糊导致卡顿或锯齿
+    function createGlowSprite(innerColor, midColor) {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(32, 32, 1, 32, 32, 30);
+      grad.addColorStop(0, innerColor);
+      grad.addColorStop(0.35, midColor);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+      return c;
+    }
+    const warmGlowSprite = createGlowSprite('rgba(255, 253, 224, 0.95)', 'rgba(250, 204, 21, 0.35)');
+    const softGoldSprite = createGlowSprite('rgba(254, 240, 138, 0.85)', 'rgba(245, 158, 11, 0.22)');
 
     function updateCountdown() {
       const now = new Date();
@@ -278,64 +301,86 @@
 
     let rotationY = 0;
     let autoSpin = true;
-    let spinSpeed = 0.0075;
+    let spinSpeed = 0.007;
     let scatter = 0;
     let targetScatter = 0;
     let isScatterLocked = false;
 
-    const TREE_H = 450;
-    const MAX_R = 210;
+    const TREE_H = 440;
+    const MAX_R = 205;
     const particles = [];
-    const goldPalette = ['#ffffff', '#fef9c3', '#fef08a', '#fde047', '#facc15', '#f59e0b'];
-    const giftColors = ['#ef4444', '#b91c1c', '#16a34a', '#15803d', '#eab308', '#38bdf8'];
+    const sparkles = [];
+    const goldPalette = ['#ffffff', '#fffbeb', '#fef08a', '#fde047', '#facc15', '#fbbf24'];
+    const giftColors = ['#ef4444', '#b91c1c', '#15803d', '#166534', '#eab308'];
 
-    // 1. 3600 个高密度暖金微光粒子
-    for (let i = 0; i < 3600; i++) {
-      const hRatio = Math.pow(Math.random(), 0.9);
-      const tierWave = 1 + 0.14 * Math.sin(hRatio * Math.PI * 16);
-      const maxRAtY = (5 + hRatio * MAX_R) * tierWave;
-      const r = maxRAtY * Math.pow(Math.random(), 0.28);
+    // 1. 4600 个暖金高密度灯海粒子（大量暖金微光 + 柔光光晕）
+    for (let i = 0; i < 4600; i++) {
+      const hRatio = Math.pow(Math.random(), 0.92);
+      const tierWave = 1 + 0.13 * Math.sin(hRatio * Math.PI * 16);
+      const maxRAtY = (4 + hRatio * MAX_R) * tierWave;
+      const r = maxRAtY * Math.pow(Math.random(), 0.32);
       const angle = Math.random() * Math.PI * 2;
+      const hasHalo = i % 5 === 0;
 
       particles.push({
-        kind: 'gold',
+        kind: hasHalo ? 'halo' : 'gold',
         bx: r * Math.cos(angle),
         by: (hRatio - 0.52) * TREE_H,
         bz: r * Math.sin(angle),
         sx: (Math.random() - 0.5) * 1500,
-        sy: (Math.random() - 0.5) * 1000,
+        sy: (Math.random() - 0.5) * 950,
         sz: (Math.random() - 0.5) * 1500,
-        size: 1.2 + Math.random() * 2.5,
+        size: hasHalo ? (8 + Math.random() * 10) : (1.1 + Math.random() * 2.1),
         color: goldPalette[Math.floor(Math.random() * goldPalette.length)],
         phase: Math.random() * Math.PI * 2
       });
     }
 
-    // 2. 220 个红/绿/金/蓝立体礼物盒与方块
-    for (let i = 0; i < 220; i++) {
-      const isBottomPile = i < 75;
-      const hRatio = isBottomPile ? (0.88 + Math.random() * 0.15) : (0.1 + Math.random() * 0.82);
-      const maxRAtY = isBottomPile
-        ? MAX_R * (0.55 + Math.random() * 0.65)
-        : hRatio * MAX_R * (0.75 + Math.random() * 0.3);
+    // 2. 95 个十字星芒闪烁点（增强“闪闪发光”的星光感）
+    for (let i = 0; i < 95; i++) {
+      const hRatio = 0.06 + Math.pow(Math.random(), 0.9) * 0.9;
+      const maxRAtY = (4 + hRatio * MAX_R) * (1 + 0.12 * Math.sin(hRatio * Math.PI * 16));
+      const r = maxRAtY * (0.65 + Math.random() * 0.45);
       const angle = Math.random() * Math.PI * 2;
-      const boxSize = isBottomPile ? (12 + Math.random() * 11) : (6.5 + Math.random() * 6.5);
+
+      sparkles.push({
+        bx: r * Math.cos(angle),
+        by: (hRatio - 0.52) * TREE_H,
+        bz: r * Math.sin(angle),
+        sx: (Math.random() - 0.5) * 1500,
+        sy: (Math.random() - 0.5) * 950,
+        sz: (Math.random() - 0.5) * 1500,
+        len: 7 + Math.random() * 11,
+        speed: 1.8 + Math.random() * 2.6,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    // 3. 150 个红/绿/金立体礼物盒与小方块
+    for (let i = 0; i < 150; i++) {
+      const isBottomPile = i < 55;
+      const hRatio = isBottomPile ? (0.89 + Math.random() * 0.14) : (0.14 + Math.random() * 0.78);
+      const maxRAtY = isBottomPile
+        ? MAX_R * (0.52 + Math.random() * 0.62)
+        : hRatio * MAX_R * (0.76 + Math.random() * 0.26);
+      const angle = Math.random() * Math.PI * 2;
+      const boxSize = isBottomPile ? (10 + Math.random() * 9) : (5.5 + Math.random() * 5);
 
       particles.push({
         kind: 'box',
         bx: maxRAtY * Math.cos(angle),
-        by: (hRatio - 0.52) * TREE_H + (isBottomPile ? 14 : 0),
+        by: (hRatio - 0.52) * TREE_H + (isBottomPile ? 12 : 0),
         bz: maxRAtY * Math.sin(angle),
         sx: (Math.random() - 0.5) * 1400,
-        sy: (Math.random() - 0.5) * 950,
+        sy: (Math.random() - 0.5) * 900,
         sz: (Math.random() - 0.5) * 1400,
         size: boxSize,
         color: giftColors[i % giftColors.length],
-        tilt: (Math.random() - 0.5) * 0.65
+        tilt: (Math.random() - 0.5) * 0.6
       });
     }
 
-    // 3. 6 个悬浮发光相框（回忆相册）
+    // 4. 6 个悬浮发光相框
     const frames = [
       { angle: 0.4,  hRatio: 0.24, radius: 145, title: '冬日旅途 · 2026', img: null, screenRect: null },
       { angle: 1.45, hRatio: 0.42, radius: 185, title: '平安夜星光', img: null, screenRect: null },
@@ -347,20 +392,20 @@
 
     function createDefaultCard(text, accent) {
       const c = document.createElement('canvas');
-      c.width = 240; c.height = 180;
+      c.width = 320; c.height = 240;
       const g = c.getContext('2d');
       g.fillStyle = '#171c28';
-      g.fillRect(0, 0, 240, 180);
+      g.fillRect(0, 0, 320, 240);
       g.strokeStyle = accent;
-      g.lineWidth = 4;
-      g.strokeRect(12, 12, 216, 156);
+      g.lineWidth = 5;
+      g.strokeRect(14, 14, 292, 212);
       g.fillStyle = accent;
-      g.font = 'bold 18px sans-serif';
+      g.font = 'bold 22px sans-serif';
       g.textAlign = 'center';
-      g.fillText('✦ MERRY XMAS ✦', 120, 82);
+      g.fillText('✦ MERRY XMAS ✦', 160, 106);
       g.fillStyle = '#e2e8f0';
-      g.font = '14px sans-serif';
-      g.fillText(text, 120, 114);
+      g.font = '17px sans-serif';
+      g.fillText(text, 160, 148);
       const image = new Image();
       image.src = c.toDataURL();
       return image;
@@ -383,12 +428,12 @@
       });
     });
 
-    // 4. 双层星尘与飘雪
-    const stars = Array.from({ length: 240 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 0.7 + Math.random() * 2.1,
-      vy: 0.25 + Math.random() * 0.8,
+    // 5. 漫天飘雪与星尘
+    const stars = Array.from({ length: 260 }, () => ({
+      x: Math.random() * cssW,
+      y: Math.random() * cssH,
+      r: 0.7 + Math.random() * 2.0,
+      vy: 0.25 + Math.random() * 0.75,
       alpha: 0.25 + Math.random() * 0.75
     }));
 
@@ -472,20 +517,50 @@
     };
 
     function project(x, y, z) {
-      const cx = width * 0.52;
-      const cy = height * 0.53;
+      const cx = cssW * 0.52;
+      const cy = cssH * 0.53;
       const sx = x * sceneScale;
       const sy = y * sceneScale;
       const sz = z * sceneScale;
-      const fov = 540;
-      const scale = fov / (fov + sz + 360);
+      const fov = 520;
+      const scale = fov / (fov + sz + 320);
       return { x: cx + sx * scale, y: cy + sy * scale, scale, z: sz };
+    }
+
+    function drawCrossSparkle(x, y, length, alpha) {
+      if (alpha <= 0.04) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = '#fffbeb';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(x - length, y);
+      ctx.lineTo(x + length, y);
+      ctx.moveTo(x, y - length);
+      ctx.lineTo(x, y + length);
+      ctx.stroke();
+
+      // 斜向细星芒
+      const diag = length * 0.55;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(x - diag, y - diag);
+      ctx.lineTo(x + diag, y + diag);
+      ctx.moveTo(x + diag, y - diag);
+      ctx.lineTo(x - diag, y + diag);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(x, y, length * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
     let time = 0;
     function render() {
       time += 0.025;
-      ctx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, cssW, cssH);
 
       scatter += (targetScatter - scatter) * 0.07;
       if (autoSpin && !isDragging) rotationY += spinSpeed;
@@ -493,39 +568,36 @@
       const cosR = Math.cos(rotationY);
       const sinR = Math.sin(rotationY);
 
+      // 1. 背景飘雪与星尘
       stars.forEach(s => {
         s.y += s.vy;
-        if (s.y > height) { s.y = -4; s.x = Math.random() * width; }
+        if (s.y > cssH) { s.y = -4; s.x = Math.random() * cssW; }
         ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       });
 
+      // 2. 树底宽幅雪地柔光圆盘
       if (scatter < 0.85) {
         const baseProj = project(0, TREE_H * 0.53, 0);
-        const diskAlpha = (1 - scatter) * 0.84;
-        const grad = ctx.createRadialGradient(
-          baseProj.x, baseProj.y, 12,
-          baseProj.x, baseProj.y, 265 * baseProj.scale * sceneScale
-        );
+        const diskAlpha = (1 - scatter) * 0.85;
+        const radX = 275 * baseProj.scale * sceneScale;
+        const radY = 74 * baseProj.scale * sceneScale;
+        const grad = ctx.createRadialGradient(baseProj.x, baseProj.y, 12, baseProj.x, baseProj.y, radX);
         grad.addColorStop(0, `rgba(248, 250, 252, ${diskAlpha})`);
-        grad.addColorStop(0.72, `rgba(203, 213, 225, ${diskAlpha * 0.88})`);
+        grad.addColorStop(0.72, `rgba(203, 213, 225, ${diskAlpha * 0.86})`);
         grad.addColorStop(1, 'rgba(148, 163, 184, 0)');
 
         ctx.save();
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.ellipse(
-          baseProj.x, baseProj.y,
-          265 * baseProj.scale * sceneScale,
-          72 * baseProj.scale * sceneScale,
-          0, 0, Math.PI * 2
-        );
+        ctx.ellipse(baseProj.x, baseProj.y, radX, radY, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
+      // 3. 暖金灯海与柔光光晕叠加渲染
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       const boxes = [];
@@ -544,15 +616,37 @@
           return;
         }
 
-        const twinkle = 0.62 + 0.38 * Math.sin(time * 3.2 + p.phase);
-        ctx.globalAlpha = twinkle;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(proj.x, proj.y, Math.max(1.0, p.size * proj.scale * sceneScale), 0, Math.PI * 2);
-        ctx.fill();
+        const twinkle = 0.55 + 0.45 * Math.sin(time * 3.4 + p.phase);
+        if (p.kind === 'halo') {
+          const haloSize = p.size * proj.scale * sceneScale;
+          ctx.globalAlpha = twinkle * 0.55;
+          ctx.drawImage(warmGlowSprite, proj.x - haloSize * 0.5, proj.y - haloSize * 0.5, haloSize, haloSize);
+        } else {
+          ctx.globalAlpha = twinkle;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(proj.x, proj.y, Math.max(1.1, p.size * proj.scale * sceneScale), 0, Math.PI * 2);
+          ctx.fill();
+        }
       });
       ctx.restore();
 
+      // 4. 十字星芒闪烁点
+      sparkles.forEach(sp => {
+        const rx = sp.bx * cosR - sp.bz * sinR;
+        const rz = sp.bx * sinR + sp.bz * cosR;
+        const px = rx * (1 - scatter) + sp.sx * scatter;
+        const py = sp.by * (1 - scatter) + sp.sy * scatter;
+        const pz = rz * (1 - scatter) + sp.sz * scatter;
+        const proj = project(px, py, pz);
+        if (proj.scale <= 0) return;
+
+        const wave = Math.sin(time * sp.speed + sp.phase);
+        const intensity = Math.max(0, (wave - 0.25) / 0.75);
+        drawCrossSparkle(proj.x, proj.y, sp.len * proj.scale * sceneScale * (0.6 + intensity * 0.6), intensity * 0.95);
+      });
+
+      // 5. 深度排序绘制礼物盒与小方块
       boxes.sort((a, b) => b.proj.z - a.proj.z);
       boxes.forEach(({ p, proj }) => {
         const s = p.size * proj.scale * sceneScale;
@@ -561,11 +655,12 @@
         ctx.rotate(p.tilt);
         ctx.fillStyle = p.color;
         ctx.fillRect(-s / 2, -s / 2, s, s);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
         ctx.fillRect(-s / 2, -s / 2, s, s * 0.28);
         ctx.restore();
       });
 
+      // 6. 悬浮金色发光相框
       frames.forEach(f => {
         const worldAngle = f.angle + rotationY;
         const fx = Math.cos(worldAngle) * f.radius * (1 + scatter * 0.55);
@@ -573,8 +668,8 @@
         const fy = (f.hRatio - 0.52) * TREE_H;
         const proj = project(fx, fy, fz);
 
-        const isFront = fz < 50;
-        const fw = 62 * proj.scale * sceneScale;
+        const isFront = fz < 55;
+        const fw = 64 * proj.scale * sceneScale;
         const fh = 48 * proj.scale * sceneScale;
         f.screenRect = { x: proj.x - fw / 2, y: proj.y - fh / 2, w: fw, h: fh };
 
@@ -582,8 +677,9 @@
         ctx.globalAlpha = isFront ? 0.96 : 0.28;
         ctx.translate(proj.x, proj.y);
 
-        ctx.shadowBlur = isFront ? 20 : 0;
-        ctx.shadowColor = '#fde047';
+        if (isFront) {
+          ctx.drawImage(softGoldSprite, -fw * 0.72, -fh * 0.72, fw * 1.44, fh * 1.44);
+        }
         ctx.strokeStyle = '#fde047';
         ctx.lineWidth = 2.6 * proj.scale * sceneScale;
         ctx.strokeRect(-fw / 2, -fh / 2, fw, fh);
